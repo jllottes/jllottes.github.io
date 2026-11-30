@@ -7517,7 +7517,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Monday,-May-4th,-2026">Monday, May 4th, 2026<a class="anchor-link" href="#Monday,-May-4th,-2026">¶</a></h1><p>Last week, we looked at simulating Conway's Game of Life in Python.</p>
+<h1 id="Monday,-November-30th,-2026">Monday, November 30th, 2026<a class="anchor-link" href="#Monday,-November-30th,-2026">¶</a></h1><p>Last week, we looked at simulating Conway's Game of Life in Python.</p>
 </div>
 </div>
 </div>
@@ -7595,10 +7595,12 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_live_neighbors_count</span><span class="p">(</span><span class="n">padded_cells</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
-    <span class="n">grid</span> <span class="o">=</span> <span class="n">padded_cells</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span>      <span class="c1"># The 3x3 grid centered on</span>
-                                           <span class="c1"># cells [i,j] of the cells array</span>
-    <span class="n">live_neighbors_count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span> <span class="o">-</span> <span class="n">grid</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_live_neighbors_count</span><span class="p">(</span><span class="n">padded_cells</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">):</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">padded_cells</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span>  <span class="c1"># 3x3 grid of pixels neighboring pixel i,j of the cells array</span>
+                                       <span class="c1"># More explanation should be given, as in Project 4</span>
+    <span class="n">live_neighbors_count</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">grid</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span> <span class="n">live_neighbors_count</span> <span class="o">-=</span> <span class="mi">1</span>   <span class="c1"># If cell center is alive, remove its count from live_neighbors_count</span>
+    
     <span class="k">return</span> <span class="n">live_neighbors_count</span>
 </pre></div>
 </div>
@@ -7626,22 +7628,18 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">update_cells</span><span class="p">(</span><span class="n">cells</span><span class="p">):</span>
     <span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span> <span class="o">=</span> <span class="n">cells</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">updated_cells</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>  <span class="c1"># Initialize a grid of dead cells</span>
     <span class="n">padded_cells</span> <span class="o">=</span> <span class="n">get_padded_cells</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span>
-
-    <span class="n">updated_cells</span> <span class="o">=</span> <span class="n">cells</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nrows</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ncols</span><span class="p">):</span>
             <span class="n">live_neighbors_count</span> <span class="o">=</span> <span class="n">get_live_neighbors_count</span><span class="p">(</span><span class="n">padded_cells</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>     <span class="c1"># If the cell is alive</span>
-                <span class="k">if</span> <span class="n">live_neighbors_count</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]:</span> <span class="c1"># And if it has two or three live neighbors</span>
-                    <span class="n">updated_cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>       <span class="c1"># then it stays alive</span>
-                <span class="k">else</span><span class="p">:</span>                            <span class="c1"># Otherwise,</span>
-                    <span class="n">updated_cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>       <span class="c1"># it dies</span>
-            <span class="k">elif</span> <span class="n">cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>   <span class="c1"># If the cell is dead</span>
-                <span class="k">if</span> <span class="n">live_neighbors_count</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>     <span class="c1"># And if it has exactly three live neighbors</span>
-                    <span class="n">updated_cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>       <span class="c1"># then it becomes alive</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">updated_cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">if</span> <span class="n">cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># If the cell is alive</span>
+                <span class="k">if</span> <span class="n">live_neighbors_count</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]:</span>  <span class="c1"># If the live cell has exactly 2 or 3 live neighbors</span>
+                    <span class="n">updated_cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>         <span class="c1"># then it stays alive</span>
+            <span class="k">else</span><span class="p">:</span>                <span class="c1"># If the cell is dead</span>
+                <span class="k">if</span> <span class="n">live_neighbors_count</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>      <span class="c1"># If the dead cell has exactly 3 live neighbors</span>
+                    <span class="n">updated_cells</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>         <span class="c1"># then it comes to life</span>
     <span class="k">return</span> <span class="n">updated_cells</span>
 </pre></div>
 </div>
@@ -7655,7 +7653,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>To experiment, we defined a function <code>random_starting_state</code> that generates a random initial configuration of live/dead cells.</p>
+<p>To experiment, we defined a function <code>get_random_state</code> that generates a random initial configuration of live/dead cells.</p>
 </div>
 </div>
 </div>
@@ -7667,7 +7665,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">random_starting_state</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">percent_live_cells</span><span class="p">):</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_random_state</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">percent_live_cells</span><span class="p">):</span>
     <span class="n">cells</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
     <span class="n">random_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
     <span class="n">live_mask</span> <span class="o">=</span> <span class="n">random_array</span> <span class="o">&lt;</span> <span class="n">percent_live_cells</span>
@@ -7698,12 +7696,12 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">simulate_game_of_life</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">T</span><span class="p">):</span>
-    <span class="n">cells_history</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">T</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>        <span class="c1"># 3D array to store all configurations of cells</span>
-    <span class="n">cells_history</span><span class="p">[:,:,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">cells</span>     <span class="c1"># Store the initial configuration</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">cells</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">cells_history</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">T</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
     
-    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">T</span><span class="p">):</span>
-        <span class="n">cells</span> <span class="o">=</span> <span class="n">update_cells</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span>
-        <span class="n">cells_history</span><span class="p">[:,:,</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">cells</span>
+    <span class="n">cells_history</span><span class="p">[:,:,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">cells</span>      <span class="c1"># Insert the initial configuration</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">T</span><span class="p">):</span>
+        <span class="n">cells_history</span><span class="p">[:,:,</span><span class="n">t</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">update_cells</span><span class="p">(</span><span class="n">cells_history</span><span class="p">[:,:,</span><span class="n">t</span><span class="p">])</span>  <span class="c1"># Add the updated cells</span>
     <span class="k">return</span> <span class="n">cells_history</span>
 </pre></div>
 </div>
@@ -7729,12 +7727,12 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">T</span> <span class="o">=</span> <span class="mi">100</span> <span class="c1"># Number of steps to simulate</span>
-<span class="n">n</span> <span class="o">=</span> <span class="mi">200</span>  <span class="c1"># Grid</span>
-<span class="n">percent_live_cells</span> <span class="o">=</span> <span class="mf">.1</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">200</span>               <span class="c1"># Grid size</span>
+<span class="n">percent_live</span> <span class="o">=</span> <span class="mf">.1</span>    <span class="c1"># Approximate percentage of initially living cells</span>
+<span class="n">T</span> <span class="o">=</span> <span class="mi">100</span>               <span class="c1"># Number of time steps to simulate</span>
 
-<span class="n">cells</span> <span class="o">=</span> <span class="n">random_starting_state</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">percent_live_cells</span><span class="p">)</span>  <span class="c1"># Initial configuration</span>
-<span class="n">cells_history</span> <span class="o">=</span> <span class="n">simulate_game_of_life</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">cells</span> <span class="o">=</span> <span class="n">get_random_state</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">percent_live</span><span class="p">)</span>
+<span class="n">cells_history</span> <span class="o">=</span> <span class="n">simulate_game_of_life</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span><span class="n">T</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7747,7 +7745,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>We looked at two ideas for reducing the dimensionality of the problem.
+<p>We also discussed ideas for reducing the dimensionality of the problem.
 First, we produced a heatmap that collapsed the time dimension by adding up all of the time steps for which a cell was alive (separately for each cell).</p>
 </div>
 </div>
@@ -7780,7 +7778,7 @@ First, we produced a heatmap that collapsed the time dimension by adding up all 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>We also collapsed the two spatial dimensions (rows/columns) by adding up the number of live cells separately for each time step.</p>
+<p>Separately, we also collapsed the two spatial dimensions (rows/columns) by adding up the number of live cells separately for each time step.</p>
 </div>
 </div>
 </div>
@@ -7794,7 +7792,7 @@ First, we produced a heatmap that collapsed the time dimension by adding up all 
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">num_live_cells</span> <span class="o">=</span> <span class="n">cells_history</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
 
-<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">num_live_cells</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Time'</span><span class="p">)</span>
@@ -7802,212 +7800,6 @@ First, we produced a heatmap that collapsed the time dimension by adding up all 
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Game of Life'</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=61d03ae7-238e-496a-a495-eccd86903a74">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Increasing-speed:-NumPy-ifying-the-calculations">Increasing speed: NumPy-ifying the calculations<a class="anchor-link" href="#Increasing-speed:-NumPy-ifying-the-calculations">¶</a></h2><p>Recall that, for the Image Denoising project, we discussed NumPy-ifying the process to speed up the calculations. Namely, we generated a 3D array that stored nine different shifts of the configuration of cells (or pixels), separated through the third (index <code>2</code>) dimension. We could then perform NumPy operations through this new dimension (such as <code>np.mean</code> or <code>np.median</code>) to perform the filtering.</p>
-<p>Below is the NumPy-ified code from the Image Denoising project (with some minor modifications).</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=82d8ecc1-9575-4b46-98b5-7a6295571f02">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span> <span class="o">=</span> <span class="n">cells</span><span class="o">.</span><span class="n">shape</span>
-<span class="n">shifted_cells</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
-
-<span class="n">padded_cells</span> <span class="o">=</span> <span class="n">get_padded_cells</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span>
-<span class="n">pnrows</span><span class="p">,</span> <span class="n">pncols</span> <span class="o">=</span> <span class="n">padded_cells</span><span class="o">.</span><span class="n">shape</span>
-
-<span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">row_shift</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]:</span>
-    <span class="k">for</span> <span class="n">col_shift</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]:</span>
-        <span class="n">shifted_cells</span><span class="p">[:,:,</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">padded_cells</span><span class="p">[</span><span class="n">row_shift</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="n">row_shift</span> <span class="o">+</span> <span class="n">pnrows</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">col_shift</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="n">col_shift</span> <span class="o">+</span> <span class="n">pnrows</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-        <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a3e4aea-e456-429a-a398-d159979268c7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>What do we need to change in order to count the number of live neighbors?</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=af101fdd-7aaf-42e5-b015-cf9bc96f8bac">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0268d246-184b-4ab7-aee5-0e62cd2333cb">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=63b957b3-75cb-429e-ada7-85728148b133">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=339d0176-e677-4083-9072-1edebd9684c0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Exercise:</strong> Create a function <code>get_live_neighbors_counts</code> that takes in an configuration array <code>cells</code> and returns an array containing the number of live neighbors for each cell.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5d727629-71af-4621-a715-27c60ac90a3e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d3d1559e-97b0-4080-bd79-c86bc3da0f87">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7da2f744-6dd9-4687-9b02-9ecbc683ed01">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Exercise:</strong> Modify the <code>update_spread</code> function to make use of the new <code>get_live_neighbors_counts</code>.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=347ebb80-082c-42b2-883e-2062201521c3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b22a5a34-f73c-4a2f-87cc-1c94deed36d6">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3c4d435-de7f-4fe8-ad4e-ab1817d2edd9">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Exercise:</strong> Modify the <code>update_spread</code> function to use Boolean masking to apply the Rules of Life.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9981e092-eeb6-4c04-a006-6b9a05c22773">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=167bd026-f439-43c8-885a-86683d21d6d3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
 </pre></div>
 </div>
 </div>
@@ -8033,17 +7825,7 @@ First, we produced a heatmap that collapsed the time dimension by adding up all 
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">T</span> <span class="o">=</span> <span class="mi">100</span> <span class="c1"># Number of steps to simulate</span>
-<span class="n">n</span> <span class="o">=</span> <span class="mi">200</span>  <span class="c1"># Grid</span>
-<span class="n">num_simulations</span> <span class="o">=</span> <span class="mi">5</span>
-<span class="n">percent_live_cells</span> <span class="o">=</span> <span class="mf">.1</span>
-
-<span class="n">cells_histories</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">T</span><span class="p">,</span><span class="n">num_simulations</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_simulations</span><span class="p">):</span>
-    <span class="n">cells</span> <span class="o">=</span> <span class="n">random_starting_state</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">percent_live_cells</span><span class="p">)</span>  <span class="c1"># Initial configuration</span>
-    <span class="n">cells_history</span> <span class="o">=</span> <span class="n">simulate_game_of_life</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
-    <span class="n">cells_histories</span><span class="p">[:,:,:,</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">cells_history</span>
+<div class="highlight hl-ipython3"><pre><span></span> 
 </pre></div>
 </div>
 </div>
@@ -8057,22 +7839,7 @@ First, we produced a heatmap that collapsed the time dimension by adding up all 
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
-<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_simulations</span><span class="p">):</span>
-    <span class="n">cells_history</span> <span class="o">=</span> <span class="n">cells_histories</span><span class="p">[:,:,:,</span><span class="n">k</span><span class="p">]</span>
-    <span class="n">live_cell_counts_per_time</span> <span class="o">=</span> <span class="n">cells_history</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
-
-    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">live_cell_counts_per_time</span><span class="p">,</span> <span class="s1">'C0'</span><span class="p">)</span>
-
-<span class="n">average_live_cell_counts_per_time</span> <span class="o">=</span> <span class="n">cells_histories</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">average_live_cell_counts_per_time</span><span class="p">,</span> <span class="s1">'k--'</span><span class="p">)</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Time'</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'# live cells'</span><span class="p">)</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Game of Life'</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span> 
 </pre></div>
 </div>
 </div>
@@ -8117,7 +7884,7 @@ First, we produced a heatmap that collapsed the time dimension by adding up all 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2e7fc134-9864-491d-a543-c7ab564d7375">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f8d88d54-5310-4ebb-8304-f200e0645641">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8146,7 +7913,7 @@ First, we produced a heatmap that collapsed the time dimension by adding up all 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b270cd0-9004-44c0-9f1b-29de58207eaf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15d588cc-7180-407e-a1e6-36ef0b421e91">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

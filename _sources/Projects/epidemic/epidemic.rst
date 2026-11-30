@@ -1,9 +1,8 @@
-:orphan:
-
 Epidemic
 ========
 
-.. rubric:: due: Wednesday, May 13th, 11:59pm
+.. Comment
+    .. rubric:: due: Wednesday, May 13th, 11:59pm
 
 In this project we will be working with the following model of a spread of
 a contagious disease.
